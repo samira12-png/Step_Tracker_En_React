@@ -1,0 +1,439 @@
+/* StepTracker.css - Styles personnalisés avec thème violet */
+
+:root {
+  --primary-color: #8B5FBF;
+  --primary-dark: #6A4A9C;
+  --primary-light: #9D7BC9;
+  --secondary-color: #C77DFF;
+  --accent-color: #E0AAFF;
+  --gradient-start: #8B5FBF;
+  --gradient-end: #C77DFF;
+  --text-dark: #2D1B4E;
+  --text-light: #FFFFFF;
+  --shadow-soft: 0 8px 25px rgba(139, 95, 191, 0.15);
+  --shadow-medium: 0 12px 35px rgba(139, 95, 191, 0.25);
+  --shadow-strong: 0 20px 50px rgba(139, 95, 191, 0.3);
+}
+
+.step-tracker-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0;
+
+  
+}
+
+/* Animation de fond */
+.background-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.floating-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  animation: float 6s ease-in-out infinite;
+}
+
+.circle-1 {
+  width: 200px;
+  height: 200px;
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  width: 150px;
+  height: 150px;
+  top: 60%;
+  right: 10%;
+  animation-delay: 2s;
+}
+
+.circle-3 {
+  width: 100px;
+  height: 100px;
+  bottom: 20%;
+  left: 15%;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+/* Animations d'entrée */
+.animated-fade-in {
+  animation: fadeIn 1s ease-out;
+}
+
+.animated-slide-up {
+  animation: slideUp 0.8s ease-out;
+}
+
+.animated-card {
+  animation: cardAppear 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+.animated-card:nth-child(1) { animation-delay: 0.1s; }
+.animated-card:nth-child(2) { animation-delay: 0.2s; }
+.animated-card:nth-child(3) { animation-delay: 0.3s; }
+.animated-card:nth-child(4) { animation-delay: 0.4s; }
+
+.animated-bounce {
+  animation: bounce 1s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* En-tête de l'application */
+.app-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: var(--shadow-strong);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.app-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+
+.header-icon {
+  font-size: 3rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Cartes personnalisées */
+.custom-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.custom-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.custom-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.input-card {
+  border-left: 4px solid var(--primary-color);
+}
+
+/* Styles des cartes de statistiques */
+.stats-card {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.distance-card {
+  border-left: 4px solid #8B5FBF;
+}
+
+.calories-card {
+  border-left: 4px solid #FF6B6B;
+}
+
+.duration-card {
+  border-left: 4px solid #4ECDC4;
+}
+
+.activity-card {
+  border-left: 4px solid #FFD166;
+}
+
+.stats-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.stats-title {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.stats-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 0;
+}
+
+/* Formulaire et inputs */
+.input-label {
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+}
+
+.custom-input-group {
+  box-shadow: var(--shadow-soft);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.custom-input {
+  border: none;
+  padding: 12px 16px;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+  background: white;
+  box-shadow: 0 0 0 3px rgba(139, 95, 191, 0.2);
+  border: none;
+}
+
+.custom-btn {
+  border: none;
+  padding: 12px 24px;
+  font-weight: 600;
+  border-radius: 0 12px 12px 0;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.calculate-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+}
+
+.calculate-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+  transform: translateX(2px);
+  box-shadow: 0 5px 15px rgba(139, 95, 191, 0.4);
+}
+
+.calculate-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Barre de progression personnalisée */
+.progress-card {
+  border-left: 4px solid var(--secondary-color);
+}
+
+.custom-progress {
+  height: 25px;
+  border-radius: 12px;
+  background: rgba(139, 95, 191, 0.1);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.custom-progress-bar {
+  border-radius: 12px;
+  transition: width 1s ease-in-out;
+  box-shadow: 0 2px 8px rgba(139, 95, 191, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.custom-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.steps-badge {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.progress-labels {
+  font-size: 0.8rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+/* Carte de célébration */
+.celebration-card {
+  background: linear-gradient(135deg, #FFD166, #FF9E6D);
+  border: none;
+  animation: celebrationGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes celebrationGlow {
+  from {
+    box-shadow: 0 0 20px rgba(255, 209, 102, 0.5);
+  }
+  to {
+    box-shadow: 0 0 30px rgba(255, 209, 102, 0.8);
+  }
+}
+
+.celebration-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.celebration-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2D1B4E;
+  margin-bottom: 0.5rem;
+}
+
+.celebration-text {
+  font-size: 1rem;
+  color: #2D1B4E;
+  margin-bottom: 0;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 2rem;
+  }
+  
+  .stats-card {
+    min-height: 160px;
+  }
+  
+  .stats-value {
+    font-size: 1.3rem;
+  }
+  
+  .custom-card {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Effets de lumière */
+.light-effect {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
